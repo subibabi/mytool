@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/saves",
+    "crates/adapters",
+    "crates/scanner",
+    "crates/cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.74"
+
+[workspace.dependencies]
+# NOTE: do NOT enable serde_json's `arbitrary_precision` feature anywhere in this
+# workspace. Cargo unifies features, and that feature breaks `#[serde(flatten)]`
+# and untagged enums (both are used by the profile model).
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+thiserror = "1"
+anyhow = "1"
+sha2 = "0.10"
+zstd = "0.13"
+bitflags = "2"
+flate2 = "1"
+clap = { version = "4", features = ["derive", "env"] }
+tempfile = "3"
+
+lodestone-core = { path = "crates/core" }
+lodestone-saves = { path = "crates/saves" }
+lodestone-adapters = { path = "crates/adapters" }
+lodestone-scanner = { path = "crates/scanner" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

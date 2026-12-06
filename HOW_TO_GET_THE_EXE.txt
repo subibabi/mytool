@@ -1,0 +1,16 @@
+Get lodestone.exe without installing anything (about 10 minutes)
+----------------------------------------------------------------
+1. Make a free account at github.com and click "New repository" (any name, Private is fine).
+2. Click "uploading an existing file", then drag EVERYTHING from this unzipped folder into
+   the browser (including the hidden-looking ".github" folder). Click "Commit changes".
+3. Open the "Actions" tab. Click "Build Windows exe" on the left, then "Run workflow".
+   (If GitHub asks you to enable workflows first, click the green button.)
+4. Wait a few minutes. Click the finished run, scroll to "Artifacts", download
+   "lodestone-windows". Unzip it: lodestone.exe is inside.
+
+If the run shows a red X, open it, copy the red error text, and send it to me.
+The code has never been compiled, so a first-build error is possible.
+
+lodestone.exe is a command-line tool: run it from PowerShell, e.g.
+    .\lodestone.exe inspect samples\slot1.json
+Double-clicking it will just flash a window and close.
