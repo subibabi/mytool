@@ -1,0 +1,10 @@
+[package]
+name = "lodestone-scanner"
+description = "Lodestone value discovery: scans, AOB signatures, pointer chains"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+lodestone-core.workspace = true

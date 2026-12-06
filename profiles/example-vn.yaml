@@ -1,0 +1,34 @@
+# The sample profile from the Lodestone design doc (Ren'Py visual novel).
+# These bindings need the in-process Ren'Py agent (not built yet), so the
+# file-only CLI cannot read or write them; the profile exists to exercise the model.
+profile: "renpy/example-vn@sha256:9f3c0000000000000000000000000000000000000000000000000000000000aa"
+engine: renpy
+entities:
+  - id: player
+    attributes:
+      - id: gold
+        tag: currency.soft
+        type: int
+        range: [0, 999999]
+        bind: {adapter: renpy.store, path: store.money}
+      - id: corruption
+        tag: stat.alignment.corruption
+        rating: adult
+        type: int
+        range: [0, 100]
+        bind: {adapter: renpy.store, path: store.corruption}
+  - id: aya
+    kind: npc
+    attributes:
+      - id: affection
+        tag: relationship.affection
+        type: int
+        bind: {adapter: renpy.store, path: store.aya_love}
+  - id: gallery
+    kind: collection
+    attributes:
+      - id: cg
+        tag: unlock.gallery.cg
+        type: "set<string>"
+        universe: {from: static.assets, glob: "images/cg_*"}
+        bind: {adapter: renpy.persistent, path: persistent.cg_seen}

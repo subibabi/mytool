@@ -1,0 +1,19 @@
+[package]
+name = "lodestone-core"
+description = "Lodestone core: data model, adapter trait, backup vault, undo journal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+zstd.workspace = true
+bitflags.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

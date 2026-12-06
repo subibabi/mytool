@@ -1,0 +1,85 @@
+# A profile the file-only CLI can drive end to end, against samples/slot1.json
+# and samples/settings.ini.
+#
+#   lodestone get profiles/example-rpg.yaml player.gold --root samples
+#   lodestone set profiles/example-rpg.yaml player.gold 99999 --root samples
+profile: "example/json-rpg@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+engine: generic
+entities:
+  - id: player
+    label: Hero
+    attributes:
+      - id: gold
+        tag: currency.soft
+        type: int
+        range: [0, 999999]
+        bind: {adapter: save.json, file: slot1.json, path: "$.party.gold"}
+      - id: gems
+        tag: currency.premium
+        type: int
+        range: [0, 9999]
+        bind: {adapter: save.json, file: slot1.json, path: "$.party.gems"}
+      - id: level
+        tag: stat.level
+        type: int
+        range: [1, 99]
+        bind: {adapter: save.json, file: slot1.json, path: "$.actors[0].level"}
+      - id: hp
+        tag: stat.hp
+        type: int
+        range: [0, 9999]
+        bind: {adapter: save.json, file: slot1.json, path: "$.actors[0].hp"}
+      - id: luck
+        tag: stat.luck
+        type: float
+        range: [0, 100]
+        bind: {adapter: save.json, file: slot1.json, path: "$.actors[0].luck"}
+  - id: aya
+    kind: npc
+    label: Aya
+    attributes:
+      - id: affection
+        tag: relationship.affection
+        type: int
+        range: [0, 100]
+        bind: {adapter: save.json, file: slot1.json, path: "$.npcs.aya.affection"}
+      - id: corruption
+        tag: stat.alignment.corruption
+        rating: adult
+        label: Corruption
+        type: int
+        range: [0, 100]
+        bind: {adapter: save.json, file: slot1.json, path: "$.npcs.aya.corruption"}
+      - id: met
+        tag: flag.character.met
+        type: bool
+        bind: {adapter: save.json, file: slot1.json, path: "$.npcs.aya.met"}
+  - id: gallery
+    kind: collection
+    attributes:
+      - id: cg
+        tag: unlock.gallery.cg
+        type: "set<string>"
+        universe: {from: static.sequence, prefix: "cg_", start: 1, end: 12, pad: 2}
+        bind: {adapter: save.json, file: slot1.json, path: "$.gallery.cg"}
+  - id: settings
+    kind: global
+    attributes:
+      - id: difficulty
+        tag: meta.difficulty
+        type: enum
+        options: [easy, normal, hard]
+        bind: {adapter: save.ini, file: settings.ini, section: Game, key: Difficulty}
+      - id: fullscreen
+        tag: meta.fullscreen
+        type: bool
+        bind: {adapter: save.ini, file: settings.ini, section: Game, key: Fullscreen}
+      - id: music_volume
+        tag: meta.audio.music_volume
+        type: int
+        range: [0, 100]
+        bind: {adapter: save.ini, file: settings.ini, section: Game, key: MusicVolume}
+      - id: debug_menu
+        tag: meta.debug_menu
+        type: bool
+        bind: {adapter: save.ini, file: settings.ini, section: Cheats, key: DebugMenu}

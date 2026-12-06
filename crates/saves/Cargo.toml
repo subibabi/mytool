@@ -1,0 +1,16 @@
+[package]
+name = "lodestone-saves"
+description = "Lodestone save-file pipeline: sniff, unwrap, parse, verify, atomic write"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+lodestone-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+flate2.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

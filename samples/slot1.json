@@ -1,0 +1,42 @@
+{
+  "version": 3,
+  "party": {
+    "gold": 120,
+    "gems": 5
+  },
+  "actors": [
+    {
+      "name": "Hero",
+      "level": 7,
+      "hp": 64,
+      "hp_max": 80,
+      "exp": 1520,
+      "luck": 3.5
+    },
+    {
+      "name": "Mira",
+      "level": 6,
+      "hp": 51,
+      "hp_max": 60,
+      "exp": 1300,
+      "luck": 2.0
+    }
+  ],
+  "npcs": {
+    "aya": {
+      "affection": 12,
+      "corruption": 3,
+      "met": true
+    }
+  },
+  "gallery": {
+    "cg": [
+      "cg_01",
+      "cg_02"
+    ]
+  },
+  "flags": {
+    "chapter": 2,
+    "route": "aya"
+  }
+}
